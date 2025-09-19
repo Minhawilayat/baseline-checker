@@ -1,0 +1,58 @@
+{
+  "name": "baseline-checker",
+  "displayName": "Baseline Checker",
+  "description": "Check web feature compatibility directly in VS Code",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:css",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:html"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "baseline-checker.checkFile",
+        "title": "Baseline Checker: Check Current File"
+      },
+      {
+        "command": "baseline-checker.generateReport",
+        "title": "Baseline Checker: Generate Report"
+      }
+    ],
+    "configuration": {
+      "title": "Baseline Checker",
+      "properties": {
+        "baseline-checker.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable underlining unsupported features"
+        },
+        "baseline-checker.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show/hide status bar indicator"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^16.11.7",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.4"
+  }
+}
